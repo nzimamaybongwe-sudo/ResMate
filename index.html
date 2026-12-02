@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniMate | University Student Companion & Smart Accommodation Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================================= -->
+  <!-- 1. AUTH SCREEN (LOGIN & REGISTER) -->
+  <!-- ========================================================================= -->
+  <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900 bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600&auto=format&fit=crop&q=80');">
+    <div class="glass-card w-full max-w-md p-8 rounded-3xl shadow-2xl border border-white/20">
+      <div class="text-center mb-6">
+        <div class="inline-flex p-3.5 bg-blue-50 text-blue-600 rounded-2xl mb-3 shadow-inner">
+          <i class="fa-solid fa-graduation-cap text-3xl"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900">UniMate Portal</h1>
+        <p class="text-xs text-slate-500 mt-1">Smart Roommate Matching & University Accommodation</p>
+      </div>
+
+      <div class="flex bg-slate-100 p-1 rounded-xl mb-6 text-sm font-semibold">
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg bg-white text-blue-600 shadow-sm transition">Sign In</button>
+        <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-900 transition">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">University Email</label>
+          <div class="relative">
+            <i class="fa-solid fa-envelope absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+            <input type="email" id="loginEmail" value="teststudent@demo.ac.za" required class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" placeholder="student@demo.ac.za">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Password</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+            <input type="password" id="loginPass" value="password123" required class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" placeholder="••••••••">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/25 transition transform active:scale-95 flex items-center justify-center gap-2">
+          <span>Enter Student Portal</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name</label>
+          <input type="text" id="regName" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Alex Ndlovu">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">University Email</label>
+          <input type="email" id="regEmail" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="student@demo.ac.za">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Password</label>
+          <input type="password" id="regPass" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="At least 6 characters">
+        </div>
+        <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition transform active:scale-95">
+          Create Student Account
+        </button>
+      </form>
+
+      <p class="text-center text-xs text-slate-400 mt-6 flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-shield-halved text-emerald-500"></i> Official University Accommodation System
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 2. TOP ROLE SWITCHER & GLOBAL APP HEADER -->
+  <!-- ========================================================================= -->
+  <div class="bg-slate-900 text-slate-300 px-4 py-1.5 text-xs font-semibold flex items-center justify-between border-b border-slate-800">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>Demo University System • Live Semester 1 Housing</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-slate-400">View Mode:</span>
+      <button onclick="togglePortalMode('student')" id="btnStudentMode" class="px-2.5 py-0.5 rounded bg-blue-600 text-white font-bold text-[11px] transition">Student Portal</button>
+      <button onclick="togglePortalMode('admin')" id="btnAdminMode" class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-400 hover:text-white font-bold text-[11px] transition">Residence Admin Desk</button>
+    </div>
+  </div>
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-base">UniMate</span>
+            <span id="portalBadge" class="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-md">Student Companion</span>
+          </div>
+          <p id="subHeaderStatus" class="text-xs text-slate-500 hidden sm:block">Tugwell Hall • Room B204 (Bed 1)</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Student Mode) -->
+      <nav id="studentNav" class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button onclick="showSection('overview')" id="nav-overview" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-white text-blue-600 shadow-sm transition">
+          <i class="fa-solid fa-house mr-1.5"></i> Dashboard
+        </button>
+        <button onclick="showSection('roommates')" id="nav-roommates" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          <i class="fa-solid fa-user-group mr-1.5"></i> Match Finder <span class="ml-1 bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">4</span>
+        </button>
+        <button onclick="showSection('roomlayout')" id="nav-roomlayout" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          <i class="fa-solid fa-bed mr-1.5"></i> My Room & Bed
+        </button>
+        <button onclick="showSection('agreement')" id="nav-agreement" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          <i class="fa-solid fa-file-contract mr-1.5"></i> Roommate Pact
+        </button>
+        <button onclick="showSection('studybuddy')" id="nav-studybuddy" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          <i class="fa-solid fa-book-open-reader mr-1.5"></i> Study Buddies
+        </button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="openConflictModal()" class="hidden sm:flex items-center gap-1.5 bg-red-50 text-red-700 hover:bg-red-100 font-bold text-xs px-3 py-2 rounded-xl transition border border-red-200">
+          <i class="fa-solid fa-triangle-exclamation"></i> Report Conflict
+        </button>
+        <button onclick="openSurveyModal()" class="hidden sm:flex items-center gap-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold text-xs px-3 py-2 rounded-xl transition border border-blue-200">
+          <i class="fa-solid fa-sliders"></i> Quiz
+        </button>
+        <div class="flex items-center gap-2 pl-3 border-l border-slate-200">
+          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80" alt="Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500">
+          <button onclick="handleLogout()" title="Logout" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 transition">
+            <i class="fa-solid fa-right-from-bracket text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 3. MAIN CONTAINER -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ======================================================================= -->
+    <!-- STUDENT PORTAL SECTIONS -->
+    <!-- ======================================================================= -->
+    <div id="studentPortalContainer" class="space-y-6">
+
+      <!-- SECTION 1: OVERVIEW DASHBOARD -->
+      <section id="sec-overview" class="space-y-6">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-slate-900 shadow-xl">
+          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600&auto=format&fit=crop&q=80" alt="Campus" class="absolute inset-0 w-full h-full object-cover opacity-30">
+          <div class="relative z-10 p-8 sm:p-10 max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-blue-500/30 border border-blue-400/40 text-blue-200 text-xs font-bold px-3 py-1 rounded-full mb-3 backdrop-blur-sm">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> Weighted Matching Algorithm v2.0
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Smart Accommodation & Companion</h2>
+            <p class="text-slate-200 text-sm mt-2 leading-relaxed">
+              Find compatible campus roommates, sign digital agreements, manage your room allocation, and match with course study buddies.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="showSection('roommates')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-3 rounded-xl text-sm shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-users"></i> Explore 4 Matches
+              </button>
+              <button onclick="showSection('roomlayout')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl text-sm shadow-lg shadow-emerald-600/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-bed"></i> Room & Bed Layout
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick 4 Pillar Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div onclick="showSection('roommates')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-500 transition flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Top Match</p>
+              <p class="text-base font-extrabold text-slate-900">95% (Sarah M.)</p>
+            </div>
+          </div>
+
+          <div onclick="showSection('roomlayout')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-500 transition flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-door-open"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">My Room</p>
+              <p class="text-base font-extrabold text-slate-900">Tugwell B204</p>
+            </div>
+          </div>
+
+          <div onclick="showSection('agreement')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-500 transition flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Roommate Pact</p>
+              <p id="pactStatusCard" class="text-base font-extrabold text-amber-600">Pending Pair</p>
+            </div>
+          </div>
+
+          <div onclick="showSection('studybuddy')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-purple-500 transition flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">Study Buddies</p>
+              <p class="text-base font-extrabold text-slate-900">3 Available</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spotlight: Highest Compatibility Candidate -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-star text-amber-500"></i> Top Compatibility Spotlight
+            </h3>
+            <button onclick="showSection('roommates')" class="text-blue-600 hover:text-blue-700 font-bold text-xs flex items-center gap-1">
+              View All 4 Matches <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div id="spotlightMatchCard"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: MATCH FINDER -->
+      <section id="sec-roommates" class="space-y-6 hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Roommate Recommendation Feed</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Calculated using transparent criteria: Personality, Study Habits, Sleep, and Cleanliness.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openWeightModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5">
+              <i class="fa-solid fa-scale-balanced"></i> Formula Weights
+            </button>
+            <button onclick="openSurveyModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-md shadow-blue-500/20">
+              <i class="fa-solid fa-sliders"></i> Edit Questionnaire
+            </button>
+          </div>
+        </div>
+        <div id="roommatesList" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- SECTION 3: VISUAL ROOM & BED LAYOUT SELECTOR -->
+      <section id="sec-roomlayout" class="space-y-6 hidden">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded">Residence Allocations</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1">Tugwell Hall • Room B204 (2nd Floor)</h2>
+            <p class="text-xs text-slate-500">Standard Double Occupancy Room • North Campus Block B</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg"><i class="fa-solid fa-wifi"></i> 1Gbps Fiber</span>
+            <span class="px-3 py-1.5 bg-amber-50 text-amber-700 rounded-lg"><i class="fa-solid fa-shower"></i> Ensuite Bath</span>
+          </div>
+        </div>
+
+        <!-- Visual Floor Plan Card -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-extrabold text-slate-900 text-lg flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-blue-600"></i> Interactive Room Floor Plan
+            </h3>
+            <span class="text-xs text-slate-500 font-medium">Click on a bed to view occupant details</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-6 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200">
+            <!-- Bed 1 (Occupied by Current User) -->
+            <div class="bg-white p-6 rounded-2xl border-2 border-blue-500 shadow-md flex flex-col justify-between space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-bold">
+                    <i class="fa-solid fa-bed"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-extrabold text-slate-900 text-base">Bed 1 (Window Side)</h4>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Allocated</span>
+                  </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80" class="w-10 h-10 rounded-full object-cover ring-2 ring-blue-500">
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1">
+                <p><strong>Student:</strong> Alex Ndlovu (You)</p>
+                <p><strong>Course:</strong> BSc Computer Science</p>
+                <p><strong>Habit:</strong> Quiet study, Cleanliness 4.5/5</p>
+              </div>
+              <button disabled class="w-full py-2 bg-blue-50 text-blue-700 text-xs font-bold rounded-xl border border-blue-200">
+                Your Assigned Bed Space
+              </button>
+            </div>
+
+            <!-- Bed 2 (Available for Match) -->
+            <div id="bed2Card" class="bg-white p-6 rounded-2xl border-2 border-dashed border-slate-300 shadow-sm flex flex-col justify-between space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl font-bold">
+                    <i class="fa-solid fa-bed"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-extrabold text-slate-900 text-base">Bed 2 (Door Side)</h4>
+                    <span id="bed2StatusBadge" class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Vacant / Matching</span>
+                  </div>
+                </div>
+                <div id="bed2Avatar" class="w-10 h-10 rounded-full bg-slate-200 border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400">
+                  <i class="fa-solid fa-user-plus text-xs"></i>
+                </div>
+              </div>
+              <div id="bed2Details" class="p-3 bg-slate-50 rounded-xl text-xs space-y-1 text-slate-600">
+                <p><strong>Occupant:</strong> Awaiting Confirmed Match</p>
+                <p><strong>Requirement:</strong> Mutual Roommate Acceptance</p>
+                <p class="text-emerald-600 font-semibold">Recommended: Sarah Mitchell (95% match)</p>
+              </div>
+              <button onclick="showSection('roommates')" id="bed2ActionBtn" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md transition">
+                Assign Confirmed Roommate
+              </button>
+            </div>
+          </div>
+
+          <!-- Room Amenities -->
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-semibold text-slate-600">
+            <div class="p-3 bg-slate-50 rounded-xl flex items-center gap-2"><i class="fa-solid fa-temperature-arrow-up text-amber-500"></i> Heating & AC</div>
+            <div class="p-3 bg-slate-50 rounded-xl flex items-center gap-2"><i class="fa-solid fa-desktop text-blue-500"></i> Dual Study Desks</div>
+            <div class="p-3 bg-slate-50 rounded-xl flex items-center gap-2"><i class="fa-solid fa-vest text-purple-500"></i> Twin Built-in Closets</div>
+            <div class="p-3 bg-slate-50 rounded-xl flex items-center gap-2"><i class="fa-solid fa-key text-emerald-500"></i> Electronic Keycard</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DIGITAL ROOMMATE PACT / AGREEMENT -->
+      <section id="sec-agreement" class="space-y-6 hidden">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Digital Roommate Agreement & Living Pact</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Establishing shared rules prevents 90% of university accommodation disputes.</p>
+          </div>
+          <button onclick="signPact()" id="btnSignPact" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-2 shadow-md shadow-emerald-500/20">
+            <i class="fa-solid fa-file-signature"></i> Sign Living Pact
+          </button>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg">Room B204 Shared Accommodation Covenant</h3>
+              <p class="text-xs text-slate-500">Parties: <strong>Alex Ndlovu</strong> and <strong id="pactPartnerName">Sarah Mitchell (Proposed)</strong></p>
+            </div>
+            <span id="pactSignedBadge" class="px-3 py-1 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold rounded-xl">Pending Signatures</span>
+          </div>
+
+          <!-- Agreement Clauses -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-moon text-blue-600"></i> 1. Quiet & Sleep Hours</h4>
+              <p class="text-slate-600 leading-relaxed">Quiet hours apply from <strong>22:30 to 07:00</strong> on weekdays. Music and phone calls to be conducted using headphones.</p>
+            </div>
+
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-broom text-emerald-600"></i> 2. Cleanliness & Trash Rotation</h4>
+              <p class="text-slate-600 leading-relaxed">Dishes washed immediately after meals. Room sweep & trash disposal rotates <strong>every Sunday evening</strong>.</p>
+            </div>
+
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-user-group text-purple-600"></i> 3. Visitor & Guest Guidelines</h4>
+              <p class="text-slate-600 leading-relaxed">Day visitors allowed until 21:00. Overnight guests require <strong>24-hour advance notice</strong> and roommate consent.</p>
+            </div>
+
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-hand-holding-dollar text-amber-600"></i> 4. Shared Supplies & Groceries</h4>
+              <p class="text-slate-600 leading-relaxed">Cleaning products and hand soap split equally 50/50. Personal food stored in designated fridge shelves.</p>
+            </div>
+          </div>
+
+          <!-- Digital Signature Box -->
+          <div class="p-4 bg-slate-100 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-fingerprint text-3xl text-slate-400"></i>
+              <div>
+                <p class="font-bold text-slate-900">Digital Smart Contract Timestamp</p>
+                <p id="signatureTimestamp" class="text-slate-500">Unsigned • Click button to execute agreement</p>
+              </div>
+            </div>
+            <button onclick="signPact()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition">Execute Pact</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: STUDY BUDDY MATCHER -->
+      <section id="sec-studybuddy" class="space-y-6 hidden">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Course Study Buddy Matcher</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Matched with peers taking the same courses during your free timetable periods.</p>
+          </div>
+          <span class="px-3 py-1 bg-purple-50 text-purple-700 font-bold text-xs rounded-xl">Enrolled in: CSC2001F, INF2009F, MAM2000W</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Study Buddy 1 -->
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="w-12 h-12 rounded-2xl object-cover">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-base">Sarah Mitchell</h4>
+                <p class="text-xs text-purple-600 font-semibold">Shared: CSC2001F & INF2009F</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600">Free on <strong>Monday 14:00 - 17:00</strong> for library revision & algorithm lab prep.</p>
+            <button onclick="alert('Study session invite sent to Sarah at Oppenheimer Library Desk 4!')" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition">
+              Invite to Study Session
+            </button>
+          </div>
+
+          <!-- Study Buddy 2 -->
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150" class="w-12 h-12 rounded-2xl object-cover">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-base">Amina Patel</h4>
+                <p class="text-xs text-purple-600 font-semibold">Shared: MAM2000W Linear Algebra</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600">Excels at calculus theorems & problem sets. Prefers quiet study hall.</p>
+            <button onclick="alert('Study session invite sent to Amina!')" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition">
+              Invite to Study Session
+            </button>
+          </div>
+
+          <!-- Study Buddy 3 -->
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" class="w-12 h-12 rounded-2xl object-cover">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-base">David Khumalo</h4>
+                <p class="text-xs text-purple-600 font-semibold">Shared: Commerce Economics</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600">Group discussion enthusiast. Looking for test review partners.</p>
+            <button onclick="alert('Study session invite sent to David!')" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition">
+              Invite to Study Session
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- UNIVERSITY ADMIN & RESIDENCE OFFICER DESK -->
+    <!-- ======================================================================= -->
+    <div id="adminPortalContainer" class="space-y-6 hidden">
+      <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <span class="px-3 py-1 bg-blue-500/30 text-blue-300 text-xs font-bold rounded-full border border-blue-400/30">University Administration Suite</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Residence Operations & Mediation Desk</h2>
+          <p class="text-slate-400 text-xs mt-1">Manage student housing allocations, occupancy analytics, and conflict mediation.</p>
+        </div>
+        <button onclick="alert('Generated PDF Accommodation Summary for Housing Board!')" class="px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition flex items-center gap-2 shadow-lg shadow-blue-500/30 whitespace-nowrap">
+          <i class="fa-solid fa-file-arrow-down"></i> Export Housing Report
+        </button>
+      </div>
+
+      <!-- Live University Metrics -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Tugwell Hall Occupancy</p>
+          <p class="text-2xl font-extrabold text-slate-900 mt-1">88% <span class="text-xs text-emerald-600 font-bold">(176 / 200)</span></p>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+            <div class="h-full bg-emerald-500 rounded-full" style="width: 88%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Mutual Matches Confirmed</p>
+          <p class="text-2xl font-extrabold text-blue-600 mt-1">42 Pairs</p>
+          <p class="text-[11px] text-slate-500 mt-1">84 Students matched</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Pending Room Allocations</p>
+          <p class="text-2xl font-extrabold text-amber-600 mt-1">12 Requests</p>
+          <p class="text-[11px] text-slate-500 mt-1">Awaiting officer review</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Active Dispute Reports</p>
+          <p id="activeDisputesCount" class="text-2xl font-extrabold text-red-600 mt-1">1 Open</p>
+          <p class="text-[11px] text-slate-500 mt-1">Requires mediation</p>
+        </div>
+      </div>
+
+      <!-- Pending Allocations & Conflict Tickets -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Room Allocations Queue -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-blue-600"></i> Student Room Allocation Approval Queue
+          </h3>
+
+          <div id="adminAllocationItem" class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Alex Ndlovu & Sarah Mitchell</h4>
+                <p class="text-xs text-blue-600 font-semibold">Tugwell Hall • Room B204 (95% Match)</p>
+              </div>
+              <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded">Pact Signed</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="adminApproveAllocation()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition">
+                Approve Room Allocation
+              </button>
+              <button onclick="alert('Allocation reassigned for manual review')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition">
+                Reassign
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conflict Mediation Desk -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-red-600"></i> Confidential Conflict Reports
+          </h3>
+
+          <div id="disputeQueue" class="space-y-3">
+            <div id="ticket1" class="p-4 bg-red-50/50 rounded-2xl border border-red-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2 py-0.5 rounded">Noise & Sleep Violation</span>
+                <span class="text-[11px] text-slate-400">Leo Marquard Hall #312</span>
+              </div>
+              <p class="text-xs text-slate-700 font-medium">"Loud speaker audio past 01:30 AM during exam preparation week."</p>
+              <div class="flex items-center justify-between pt-2 border-t border-red-100">
+                <span class="text-[11px] text-slate-500 font-semibold">Status: <strong>Open Ticket #104</strong></span>
+                <button onclick="resolveTicket('ticket1')" class="px-3 py-1 bg-emerald-600 text-white font-bold text-xs rounded-lg hover:bg-emerald-700 transition">
+                  Mark Mediated & Resolved
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: CONFLICT REPORTING -->
+  <!-- ========================================================================= -->
+  <div id="conflictModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Submit Confidential Conflict Ticket
+        </h3>
+        <button onclick="closeConflictModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitConflict(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Issue Category</label>
+          <select id="conflictCat" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500">
+            <option>Noise & Study Disturbance</option>
+            <option>Cleanliness & Trash Neglect</option>
+            <option>Unapproved Overnight Visitors</option>
+            <option>Property / Refrigerator Disagreements</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Description of Incident</label>
+          <textarea id="conflictDesc" required rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500" placeholder="Provide objective details for the Residence Advisor..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs shadow-md shadow-red-600/20 transition">
+          Submit to Residence Officer
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODALS: QUESTIONNAIRE, BREAKDOWN, WEIGHTS -->
+  <!-- ========================================================================= -->
+  <div id="surveyModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-blue-600"></i> Lifestyle & Study Survey
+          </h3>
+          <p class="text-xs text-slate-500">Fine-tune your criteria to recalculate compatibility scores.</p>
+        </div>
+        <button onclick="closeSurveyModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-slate-700">Cleanliness Standard (1: Relaxed → 5: Spotless)</span>
+            <span id="cleanlinessVal" class="text-blue-600">4.5 / 5.0</span>
+          </div>
+          <input type="range" id="cleanlinessInput" min="1" max="5" step="0.5" value="4.5" oninput="document.getElementById('cleanlinessVal').innerText = this.value + ' / 5.0'" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Sleep & Wake Schedule</label>
+          <select class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+            <option>Before 22:00 (Early Bird)</option>
+            <option selected>23:00 - 07:00 (Moderate / Balanced)</option>
+            <option>Past 01:00 AM (Night Owl)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Study Style Preference</label>
+          <select class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+            <option>Strict Absolute Silence</option>
+            <option selected>Quiet / Late Night Concentration</option>
+            <option>Background Music & Podcasts</option>
+            <option>Group Study & Discussions</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex gap-3">
+        <button onclick="closeSurveyModal()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">Cancel</button>
+        <button onclick="saveSurveyModal()" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md shadow-blue-500/20 transition">Save & Recalculate</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="breakdownModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="breakdownTitle" class="text-base font-extrabold text-slate-900">Score Breakdown</h3>
+        <button onclick="closeBreakdownModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <div id="breakdownContent" class="space-y-3 text-xs"></div>
+      <button onclick="closeBreakdownModal()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl text-xs shadow-md">Close Breakdown</button>
+    </div>
+  </div>
+
+  <div id="weightModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-blue-600"></i> Weighted Matching System
+        </h3>
+        <button onclick="closeWeightModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark text-sm"></i></button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between p-2 rounded-lg bg-slate-50"><span>Study Habits</span><span class="font-bold text-blue-600">20%</span></div>
+        <div class="flex justify-between p-2 rounded-lg bg-slate-50"><span>Personality Compatibility</span><span class="font-bold text-blue-600">20%</span></div>
+        <div class="flex justify-between p-2 rounded-lg bg-slate-50"><span>Sleeping Schedule</span><span class="font-bold text-blue-600">15%</span></div>
+        <div class="flex justify-between p-2 rounded-lg bg-slate-50"><span>Cleanliness Level</span><span class="font-bold text-blue-600">15%</span></div>
+        <div class="flex justify-between p-2 rounded-lg bg-slate-50"><span>Hobbies & Interests</span><span class="font-bold text-blue-600">10%</span></div>
+        <div class="flex justify-between p-2 rounded-lg bg-slate-50"><span>Social Preferences</span><span class="font-bold text-blue-600">10%</span></div>
+        <div class="flex justify-between p-2 rounded-lg bg-slate-50"><span>Roommate Expectations</span><span class="font-bold text-blue-600">10%</span></div>
+      </div>
+      <button onclick="closeWeightModal()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl text-xs">Done</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT STATE ENGINE -->
+  <!-- ========================================================================= -->
+  <script>
+    let currentMode = 'student';
+    let isPactSigned = false;
+
+    const matchesData = [
+      {
+        id: 1,
+        name: 'Sarah Mitchell',
+        course: 'BSc Computer Science • 2nd Year',
+        residence: 'Tugwell Hall (Same Building)',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80',
+        score: 95,
+        breakdown: { 'Study Habits': 98, 'Sleep Schedule': 94, 'Cleanliness': 95, 'Social Style': 90, 'Hobbies': 92 },
+        reasons: ['Both study in quiet late evenings', 'Identical sleep schedule (23:00 - 07:00)', 'Cleanliness rating: 4.5/5', 'Shared hobby: Tech societies & Gym'],
+        conflicts: [],
+        tags: ['Quiet Study', 'Non-Smoker', 'No Pets', 'Gym'],
+        status: 'none'
+      },
+      {
+        id: 2,
+        name: 'David Khumalo',
+        course: 'BCom Accounting • 1st Year',
+        residence: 'Leo Marquard Hall',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80',
+        score: 88,
+        breakdown: { 'Study Habits': 85, 'Sleep Schedule': 90, 'Cleanliness': 80, 'Social Style': 92, 'Hobbies': 95 },
+        reasons: ['Mutual interest in fitness, sports & gaming', 'Weekend-only visitor preference', 'Moderate social expectations'],
+        conflicts: ['Plays acoustic guitar on weekend afternoons'],
+        tags: ['Early Bird', 'Sports', 'Clean 4/5', 'Sociable'],
+        status: 'incoming'
+      },
+      {
+        id: 3,
+        name: 'Amina Patel',
+        course: 'BEng Electrical • 2nd Year',
+        residence: 'Fuller Hall',
+        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80',
+        score: 84,
+        breakdown: { 'Study Habits': 95, 'Sleep Schedule': 75, 'Cleanliness': 90, 'Social Style': 80, 'Hobbies': 80 },
+        reasons: ['High focus on academic quietness & concentration', 'Non-smoker and no overnight guests on weekdays'],
+        conflicts: ['Sleeps late past 01:00 AM on project weeks'],
+        tags: ['Night Owl', 'Strictly Quiet', 'Clean 5/5', 'Reading'],
+        status: 'none'
+      },
+      {
+        id: 4,
+        name: 'Liam Van Zyl',
+        course: 'BA Law • 1st Year',
+        residence: 'Kopano Hall',
+        photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&auto=format&fit=crop&q=80',
+        score: 76,
+        breakdown: { 'Study Habits': 70, 'Sleep Schedule': 78, 'Cleanliness': 85, 'Social Style': 90, 'Hobbies': 75 },
+        reasons: ['High cleanliness compatibility', 'Shared campus debate society'],
+        conflicts: ['Frequent daytime study group visitors in room'],
+        tags: ['Extrovert', 'Group Study', 'Music', 'Debate'],
+        status: 'none'
+      }
+    ];
+
+    // Auth & Navigation
+    function switchAuthTab(tab) {
+      if (tab === 'login') {
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+        document.getElementById('tabLoginBtn').className = "flex-1 py-2 rounded-lg bg-white text-blue-600 shadow-sm transition";
+        document.getElementById('tabRegisterBtn').className = "flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-900 transition";
+      } else {
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('registerForm').classList.remove('hidden');
+        document.getElementById('tabRegisterBtn').className = "flex-1 py-2 rounded-lg bg-white text-blue-600 shadow-sm transition";
+        document.getElementById('tabLoginBtn').className = "flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-900 transition";
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById('authScreen').classList.add('hidden');
+      renderMatches();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      alert('Student account registered in MySQL! Signing you in.');
+      document.getElementById('authScreen').classList.add('hidden');
+      renderMatches();
+    }
+
+    function handleLogout() {
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+
+    // Portal Mode Toggle (Student vs Admin)
+    function togglePortalMode(mode) {
+      currentMode = mode;
+      if (mode === 'admin') {
+        document.getElementById('studentPortalContainer').classList.add('hidden');
+        document.getElementById('adminPortalContainer').classList.remove('hidden');
+        document.getElementById('studentNav').classList.add('hidden');
+        document.getElementById('btnAdminMode').className = "px-2.5 py-0.5 rounded bg-blue-600 text-white font-bold text-[11px] transition";
+        document.getElementById('btnStudentMode').className = "px-2.5 py-0.5 rounded bg-slate-800 text-slate-400 hover:text-white font-bold text-[11px] transition";
+        document.getElementById('portalBadge').innerText = "Residence Officer";
+        document.getElementById('portalBadge').className = "text-xs bg-purple-100 text-purple-700 font-bold px-2 py-0.5 rounded-md";
+        document.getElementById('subHeaderStatus').innerText = "Housing Administration & Mediation Suite";
+      } else {
+        document.getElementById('adminPortalContainer').classList.add('hidden');
+        document.getElementById('studentPortalContainer').classList.remove('hidden');
+        document.getElementById('studentNav').classList.remove('hidden');
+        document.getElementById('btnStudentMode').className = "px-2.5 py-0.5 rounded bg-blue-600 text-white font-bold text-[11px] transition";
+        document.getElementById('btnAdminMode').className = "px-2.5 py-0.5 rounded bg-slate-800 text-slate-400 hover:text-white font-bold text-[11px] transition";
+        document.getElementById('portalBadge').innerText = "Student Companion";
+        document.getElementById('portalBadge').className = "text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-md";
+        document.getElementById('subHeaderStatus').innerText = "Tugwell Hall • Room B204 (Bed 1)";
+      }
+    }
+
+    function showSection(secName) {
+      ['overview', 'roommates', 'roomlayout', 'agreement', 'studybuddy'].forEach(s => {
+        const el = document.getElementById('sec-' + s);
+        if (el) el.classList.add('hidden');
+        const btn = document.getElementById('nav-' + s);
+        if (btn) btn.className = "nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+      });
+      document.getElementById('sec-' + secName).classList.remove('hidden');
+      const activeBtn = document.getElementById('nav-' + secName);
+      if (activeBtn) activeBtn.className = "nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-white text-blue-600 shadow-sm transition";
+    }
+
+    // Matching Engine
+    function renderMatches() {
+      const container = document.getElementById('roommatesList');
+      const spotlight = document.getElementById('spotlightMatchCard');
+      spotlight.innerHTML = generateMatchHtml(matchesData[0], true);
+      container.innerHTML = matchesData.map(m => generateMatchHtml(m, false)).join('');
+    }
+
+    function generateMatchHtml(m, isSpotlight) {
+      const scoreColor = m.score >= 90 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : (m.score >= 80 ? 'text-blue-700 bg-blue-50 border-blue-200' : 'text-amber-700 bg-amber-50 border-amber-200');
+
+      let actionHtml = '';
+      if (m.status === 'accepted') {
+        actionHtml = `<div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded-xl text-center flex items-center justify-center gap-2">
+          <i class="fa-solid fa-handshake"></i> Confirmed Mutual Roommate!
+        </div>`;
+      } else if (m.status === 'incoming') {
+        actionHtml = `<div class="flex gap-2">
+          <button onclick="declineMatch(${m.id})" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition">Decline</button>
+          <button onclick="acceptMatch(${m.id})" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition shadow-sm">Accept Request</button>
+        </div>`;
+      } else if (m.status === 'sent') {
+        actionHtml = `<button disabled class="w-full py-2.5 bg-slate-100 text-slate-500 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5"><i class="fa-solid fa-check"></i> Proposal Sent</button>`;
+      } else {
+        actionHtml = `<div class="flex gap-2">
+          <button onclick="openBreakdown(${m.id})" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">Score Breakdown</button>
+          <button onclick="sendRequest(${m.id})" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition shadow-md shadow-blue-500/20 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-paper-plane text-[10px]"></i> Connect
+          </button>
+        </div>`;
+      }
+
+      return `
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4 hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <img src="${m.photo}" alt="${m.name}" class="w-14 h-14 rounded-2xl object-cover ring-2 ring-slate-100">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-base">${m.name}</h4>
+                <p class="text-xs text-slate-500">${m.course}</p>
+                <p class="text-xs font-semibold text-blue-600 mt-0.5"><i class="fa-solid fa-building"></i> ${m.residence}</p>
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl border ${scoreColor} text-xs font-black flex items-center gap-1">
+              <i class="fa-solid fa-bolt"></i> ${m.score}% Match
+            </div>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-2xl space-y-1.5 text-xs">
+            <p class="font-bold text-slate-600 mb-1 text-[11px] uppercase tracking-wider">Why you match:</p>
+            ${m.reasons.map(r => `<div class="flex items-center gap-2 text-slate-700"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> <span>${r}</span></div>`).join('')}
+            ${m.conflicts.map(c => `<div class="flex items-center gap-2 text-amber-700 mt-1"><i class="fa-solid fa-circle-exclamation text-amber-500 text-[10px]"></i> <span>Notice: ${c}</span></div>`).join('')}
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${m.tags.map(t => `<span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">${t}</span>`).join('')}
+          </div>
+
+          ${actionHtml}
+        </div>
+      `;
+    }
+
+    function sendRequest(id) {
+      const m = matchesData.find(x => x.id === id);
+      if (m) {
+        m.status = 'sent';
+        renderMatches();
+        alert('Roommate proposal sent to ' + m.name + '!');
+      }
+    }
+
+    function acceptMatch(id) {
+      const m = matchesData.find(x => x.id === id);
+      if (m) {
+        m.status = 'accepted';
+        renderMatches();
+        updateRoomBedAllocated(m);
+        alert('🎉 Congratulations! You and ' + m.name + ' are now confirmed roommates. Bed 2 in Tugwell B204 allocated!');
+      }
+    }
+
+    function declineMatch(id) {
+      const m = matchesData.find(x => x.id === id);
+      if (m) {
+        m.status = 'none';
+        renderMatches();
+      }
+    }
+
+    // Dynamic Bed Allocator Update
+    function updateRoomBedAllocated(partner) {
+      document.getElementById('bed2StatusBadge').innerText = "Allocated to Match";
+      document.getElementById('bed2StatusBadge').className = "text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded";
+      document.getElementById('bed2Avatar').innerHTML = `<img src="${partner.photo}" class="w-full h-full rounded-full object-cover">`;
+      document.getElementById('bed2Details').innerHTML = `
+        <p><strong>Student:</strong> ${partner.name}</p>
+        <p><strong>Course:</strong> ${partner.course}</p>
+        <p class="text-emerald-600 font-bold">Mutual Match Confirmed (${partner.score}%)</p>
+      `;
+      document.getElementById('bed2ActionBtn').innerText = "Roommate Confirmed";
+      document.getElementById('bed2ActionBtn').disabled = true;
+      document.getElementById('bed2ActionBtn').className = "w-full py-2.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl cursor-default";
+
+      document.getElementById('pactPartnerName').innerText = partner.name;
+    }
+
+    // Living Pact Signing
+    function signPact() {
+      isPactSigned = true;
+      document.getElementById('pactSignedBadge').innerText = "Executed & Sealed";
+      document.getElementById('pactSignedBadge').className = "px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold rounded-xl";
+      document.getElementById('signatureTimestamp').innerHTML = `Digitally Signed by <strong>Alex Ndlovu</strong> and <strong>Sarah Mitchell</strong> (${new Date().toLocaleDateString()})`;
+      document.getElementById('pactStatusCard').innerText = "Active & Signed";
+      document.getElementById('pactStatusCard').className = "text-base font-extrabold text-emerald-600";
+      alert('✅ Digital Roommate Agreement signed and logged in University Housing records!');
+    }
+
+    // Conflict Ticket
+    function openConflictModal() {
+      document.getElementById('conflictModal').classList.remove('hidden');
+      document.getElementById('conflictModal').classList.add('flex');
+    }
+    function closeConflictModal() {
+      document.getElementById('conflictModal').classList.add('hidden');
+      document.getElementById('conflictModal').classList.remove('flex');
+    }
+    function submitConflict(e) {
+      e.preventDefault();
+      closeConflictModal();
+      alert('Dispute ticket submitted securely to the Residence Officer mediation desk.');
+    }
+
+    // Admin Actions
+    function adminApproveAllocation() {
+      document.getElementById('adminAllocationItem').innerHTML = `
+        <div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl text-xs font-bold flex items-center gap-2">
+          <i class="fa-solid fa-check-circle"></i> Allocation for Room B204 Officially Approved by Housing Officer.
+        </div>
+      `;
+    }
+
+    function resolveTicket(ticketId) {
+      document.getElementById(ticketId).remove();
+      document.getElementById('activeDisputesCount').innerText = "0 Open";
+      alert('Ticket marked as resolved and mediation notes archived.');
+    }
+
+    // Modals
+    function openBreakdown(id) {
+      const m = matchesData.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('breakdownTitle').innerText = 'Score Breakdown (' + m.name + ')';
+      const content = document.getElementById('breakdownContent');
+      content.innerHTML = Object.entries(m.breakdown).map(([k, v]) => `
+        <div>
+          <div class="flex justify-between font-bold text-slate-700 mb-1"><span>${k}</span><span class="text-blue-600">${v}%</span></div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-blue-600 rounded-full" style="width: ${v}%"></div></div>
+        </div>
+      `).join('');
+      document.getElementById('breakdownModal').classList.remove('hidden');
+      document.getElementById('breakdownModal').classList.add('flex');
+    }
+    function closeBreakdownModal() {
+      document.getElementById('breakdownModal').classList.add('hidden');
+      document.getElementById('breakdownModal').classList.remove('flex');
+    }
+
+    function openSurveyModal() {
+      document.getElementById('surveyModal').classList.remove('hidden');
+      document.getElementById('surveyModal').classList.add('flex');
+    }
+    function closeSurveyModal() {
+      document.getElementById('surveyModal').classList.add('hidden');
+      document.getElementById('surveyModal').classList.remove('flex');
+    }
+    function saveSurveyModal() {
+      closeSurveyModal();
+      alert('Questionnaire saved and matching scores recalculated!');
+    }
+
+    function openWeightModal() {
+      document.getElementById('weightModal').classList.remove('hidden');
+      document.getElementById('weightModal').classList.add('flex');
+    }
+    function closeWeightModal() {
+      document.getElementById('weightModal').classList.add('hidden');
+      document.getElementById('weightModal').classList.remove('flex');
+    }
+
+    // Initialize
+    renderMatches();
+  </script>
+</body>
+</html>
